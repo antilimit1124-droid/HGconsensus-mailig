@@ -1,0 +1,7 @@
+{
+  "opinions": ["매수", "단기매수", "강력매수"],
+  "only_target_up": true,
+  "include_new_coverage": false,
+  "market": "CO",
+  "timezone": "Asia/Seoul"
+}
