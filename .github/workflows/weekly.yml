@@ -2,7 +2,7 @@ name: 한경컨센서스 주간 메일
 
 on:
   schedule:
-    - cron: "0 9 * * 5"      # 금 18:00 KST
+    - cron: "0 9 * * 5"
   workflow_dispatch: {}
 
 permissions:
@@ -25,8 +25,7 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
         run: |
           echo "python: $(python -V)"
-          echo "files: $(ls -1 *.py *.js *.json 2>/dev/null | tr '\n' ' ')"
-          if [ -z "$SMTP_PASS" ]; then echo "SMTP_PASS: 없음 (Secret 등록 필요)"; else echo "SMTP_PASS: 등록됨"; fi
+          if [ -z "$SMTP_PASS" ]; then echo "SMTP_PASS: 없음"; else echo "SMTP_PASS: 등록됨"; fi
 
       - name: 첫 실행 시 과거 이력 준비
         run: test -f state/reports.json || python monitor.py --seed-months 6 --preview --no-notify
@@ -40,7 +39,7 @@ jobs:
           MAIL_TO: jhlim@samchully.co.kr
         run: python weekly.py --days 7 --send
 
-      - name: 이력 저장(state 커밋)
+      - name: 이력 저장
         if: always()
         continue-on-error: true
         run: |
@@ -48,13 +47,5 @@ jobs:
           git config user.name  "hk-consensus-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A state
-          git diff --cached --quiet || git commit -m "chore: weekly state $(date -u +%F)"
+          git diff --cached --quiet || git commit -m "chore: state $(date -u +%F)"
           git push
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: weekly-digest
-          path: out/
-          if-no-files-found: ignore
-
