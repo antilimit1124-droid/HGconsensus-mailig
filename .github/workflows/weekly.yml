@@ -1,1 +1,60 @@
+name: 한경컨센서스 주간 메일
+
+on:
+  schedule:
+    - cron: "0 9 * * 5"      # 금 18:00 KST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 환경 점검
+        env:
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        run: |
+          echo "python: $(python -V)"
+          echo "files: $(ls -1 *.py *.js *.json 2>/dev/null | tr '\n' ' ')"
+          if [ -z "$SMTP_PASS" ]; then echo "SMTP_PASS: 없음 (Secret 등록 필요)"; else echo "SMTP_PASS: 등록됨"; fi
+
+      - name: 첫 실행 시 과거 이력 준비
+        run: test -f state/reports.json || python monitor.py --seed-months 6 --preview --no-notify
+
+      - name: 주간 다이제스트 생성 및 발송
+        env:
+          SMTP_HOST: smtp.naver.com
+          SMTP_PORT: "465"
+          SMTP_USER: antilimit@naver.com
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: jhlim@samchully.co.kr
+        run: python weekly.py --days 7 --send
+
+      - name: 이력 저장(state 커밋)
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p state
+          git config user.name  "hk-consensus-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A state
+          git diff --cached --quiet || git commit -m "chore: weekly state $(date -u +%F)"
+          git push
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weekly-digest
+          path: out/
+          if-no-files-found: ignore
 
