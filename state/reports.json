@@ -28816,9 +28816,9 @@
   "analyst": "허선재",
   "opinion": "매수",
   "target": 14500,
-  "change": null,
+  "change": 0,
   "idx": "654710",
-  "source": "legacy"
+  "source": "markets"
  },
  "2026-12-02|131290|LS증권|325910ff": {
   "date": "2026-12-02",
@@ -28829,9 +28829,9 @@
   "analyst": "정홍식",
   "opinion": "Buy",
   "target": 300000,
-  "change": null,
+  "change": -100000,
   "idx": "654708",
-  "source": "legacy"
+  "source": "markets"
  },
  "2026-12-02|322180|한국IR협의회|9e13f23d": {
   "date": "2026-12-02",
@@ -28868,9 +28868,9 @@
   "analyst": "채운샘",
   "opinion": "Buy",
   "target": 1300000,
-  "change": null,
+  "change": 0,
   "idx": "654702",
-  "source": "legacy"
+  "source": "markets"
  },
  "2026-12-01|078600|iM증권|56e34c1c": {
   "date": "2026-12-01",
@@ -28976,5 +28976,98 @@
   "change": null,
   "idx": "654728",
   "source": "markets"
+ },
+ "2026-12-07|006260|iM증권|0485bab2": {
+  "date": "2026-12-07",
+  "code": "006260",
+  "name": "LS",
+  "title": "LS(006260) BAAJA 수혜 집합체",
+  "broker": "iM증권",
+  "analyst": "이상헌",
+  "opinion": "Buy",
+  "target": 300000,
+  "old_target": 130000,
+  "change": 170000,
+  "idx": "654802",
+  "source": "markets"
+ },
+ "2026-12-07|006360|한화투자증권|f5ad66fa": {
+  "date": "2026-12-07",
+  "code": "006360",
+  "name": "GS건설",
+  "title": "GS건설(006360) GS건설을 사는 첫 번째 이유",
+  "broker": "한화투자증권",
+  "analyst": "송유림",
+  "opinion": "Buy",
+  "target": 48000,
+  "old_target": 45000,
+  "change": 3000,
+  "idx": "654783",
+  "source": "markets"
+ },
+ "2026-12-07|036810|유안타증권|6220fe88": {
+  "date": "2026-12-07",
+  "code": "036810",
+  "name": "에프에스티",
+  "title": "에프에스티(036810) EUV 장비로 문 열고, 펠리클로 레벨업",
+  "broker": "유안타증권",
+  "analyst": "백길현, 임석민",
+  "opinion": "Buy",
+  "target": 48000,
+  "change": null,
+  "idx": "654788",
+  "source": "legacy"
+ },
+ "2026-12-07|267320|한국IR협의회|ee0ae161": {
+  "date": "2026-12-07",
+  "code": "267320",
+  "name": "나인테크",
+  "title": "나인테크(267320) 27년 신규 ESS장비 수주 기대. 신사업으로 성장축 다변화",
+  "broker": "한국IR협의회",
+  "analyst": "이나연,권지승",
+  "opinion": "투자의견없음",
+  "target": null,
+  "change": null,
+  "idx": "654787",
+  "source": "legacy"
+ },
+ "2026-12-07|318160|한국IR협의회|72df3c6c": {
+  "date": "2026-12-07",
+  "code": "318160",
+  "name": "셀바이오휴먼텍",
+  "title": "셀바이오휴먼텍(318160) 소재의 경쟁력, 제조의 성장 잠재력",
+  "broker": "한국IR협의회",
+  "analyst": "박선영,정수현",
+  "opinion": "투자의견없음",
+  "target": null,
+  "change": null,
+  "idx": "654786",
+  "source": "legacy"
+ },
+ "2026-12-07|078160|상상인증권|53b50651": {
+  "date": "2026-12-07",
+  "code": "078160",
+  "name": "메디포스트",
+  "title": "메디포스트(078160) 글로벌 상업화를 향한 순항",
+  "broker": "상상인증권",
+  "analyst": "이달미",
+  "opinion": "Not Rated",
+  "target": null,
+  "change": null,
+  "idx": "654784",
+  "source": "legacy"
+ },
+ "2026-12-07|252990|메리츠증권|dd41b8a8": {
+  "date": "2026-12-07",
+  "code": "252990",
+  "name": "샘씨엔에스",
+  "title": "샘씨엔에스(252990) NAND의 빈자리를 채우고도 남을 DRAM",
+  "broker": "메리츠증권",
+  "analyst": "양승수",
+  "opinion": "Buy",
+  "target": null,
+  "change": null,
+  "idx": "654779",
+  "source": "legacy"
  }
 }
