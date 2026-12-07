@@ -48,6 +48,16 @@ def won(v) -> str:
     return f"{v:,}원" if isinstance(v, int) and v > 0 else "-"
 
 
+def delta_text(delta, prev) -> str:
+    """변동액 + 변동률 표기: ▲5,000 (+4.0%)"""
+    if not delta:
+        return "신규"
+    txt = f"▲{delta:,}"
+    if prev:
+        txt += f" (+{delta / prev * 100:.1f}%)"
+    return txt
+
+
 def render_html(rows: list[dict], start: date, end: date, total: int) -> str:
     trs = []
     for r in rows:
@@ -56,7 +66,7 @@ def render_html(rows: list[dict], start: date, end: date, total: int) -> str:
                 if rep.get("idx") else "")
         name = esc(rep.get("name") or rep.get("code"))
         target = won(_target(rep))
-        delta = f"▲{calc['delta']:,}" if calc.get("delta") else "신규"
+        delta = delta_text(calc.get("delta"), calc.get("prev_target"))
         prev = won(calc.get("prev_target")) if calc.get("prev_target") else "-"
         trs.append(f"""
         <tr>
@@ -125,9 +135,14 @@ def render_text(rows: list[dict], start: date, end: date) -> str:
         lines.append("조건에 해당하는 리포트가 없습니다.")
     for r in rows:
         rep, calc = r["report"], r["calc"]
+        dtxt = ""
+        if calc.get("delta"):
+            dtxt = f" (▲{calc['delta']:,}"
+            if calc.get("prev_target"):
+                dtxt += f" / +{calc['delta'] / calc['prev_target'] * 100:.1f}%"
+            dtxt += ")"
         lines.append(f"{rep['date']} | {rep.get('name') or rep.get('code')}({rep.get('code','')}) | "
-                     f"{rep['broker']} | {norm_opinion(rep['opinion'])} | {won(_target(rep))}"
-                     + (f" (▲{calc['delta']:,})" if calc.get("delta") else ""))
+                     f"{rep['broker']} | {norm_opinion(rep['opinion'])} | {won(_target(rep))}{dtxt}")
     return "\n".join(lines)
 
 
